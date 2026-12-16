@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rullino_background">#15110E</color>
+    <color name="rullino_primary">#FF8A4C</color>
+    <color name="rullino_tertiary">#D4F25A</color>
+</resources>

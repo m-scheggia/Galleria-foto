@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rullino</string>
+
+    <!-- Tab -->
+    <string name="tab_photos">Foto</string>
+    <string name="tab_albums">Album</string>
+    <string name="tab_memories">Ricordi</string>
+
+    <!-- Azioni comuni -->
+    <string name="action_search">Cerca</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_settings">Impostazioni</string>
+    <string name="action_undo">Annulla</string>
+    <string name="action_scroll_to_top">Torna in cima</string>
+
+    <!-- Schermate segnaposto -->
+    <string name="screen_viewer">Foto</string>
+    <string name="screen_video_player">Video</string>
+    <string name="screen_album_detail">Album</string>
+    <string name="screen_trash">Cestino</string>
+    <string name="screen_search">Cerca</string>
+    <string name="screen_places">Luoghi</string>
+    <string name="screen_memory_detail">Ricordo</string>
+    <string name="screen_private_folder">Cartella privata</string>
+    <string name="screen_photo_editor">Modifica foto</string>
+    <string name="screen_video_editor">Modifica video</string>
+    <string name="screen_cleanup">Pulizia</string>
+    <string name="screen_settings">Impostazioni</string>
+    <string name="placeholder_coming">Arriva nella fase %1$s.</string>
+    <string name="placeholder_album">Album %1$d</string>
+    <string name="placeholder_memory">Ricordo %1$d</string>
+
+    <!-- Debug -->
+    <string name="debug_title">Debug</string>
+    <string name="debug_open">Aptica e tema (debug)</string>
+    <string name="debug_section_theme">Tema</string>
+    <string name="debug_section_haptics">Aptica</string>
+    <string name="debug_section_snackbar">Snackbar</string>
+    <string name="debug_theme_system">Sistema</string>
+    <string name="debug_theme_light">Chiaro</string>
+    <string name="debug_theme_dark">Scuro</string>
+    <string name="debug_dynamic_colors">Colori dallo sfondo</string>
+    <string name="debug_haptics_enabled">Vibrazioni</string>
+    <string name="debug_snackbar_try">Prova snackbar con «Annulla»</string>
+    <string name="debug_snackbar_message">Spostata nel cestino</string>
+    <string name="debug_snackbar_undone">Azione annullata</string>
+    <string name="debug_private_theme">Anteprima tema cartella privata</string>
+
+    <!-- Eventi aptici -->
+    <string name="haptic_vault_unlock">Sblocco cartella privata</string>
+    <string name="haptic_vault_lock">Blocco cartella</string>
+    <string name="haptic_pin_digit">Cifra del PIN</string>
+    <string name="haptic_pin_wrong">PIN errato</string>
+    <string name="haptic_favorite_on">Preferito attivato</string>
+    <string name="haptic_long_press">Pressione lunga</string>
+    <string name="haptic_drag_select">Selezione trascinando</string>
+    <string name="haptic_grid_columns">Pizzico griglia</string>
+    <string name="haptic_month_change">Cambio mese</string>
+    <string name="haptic_slider_step">Slider, ogni 10 unità</string>
+    <string name="haptic_slider_zero">Slider sullo 0</string>
+    <string name="haptic_clip_split">Dividi clip video</string>
+    <string name="haptic_trim_snap">Maniglia di taglio agganciata</string>
+    <string name="haptic_cleanup_done">Pulizia completata</string>
+    <string name="haptic_toggle_on">Interruttore on</string>
+    <string name="haptic_toggle_off">Interruttore off</string>
+</resources>

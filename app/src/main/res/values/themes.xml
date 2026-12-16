@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema della finestra: sfondo scuro «Rullino» fino al primo frame di Compose. -->
+    <style name="Theme.Rullino" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/rullino_background</item>
+    </style>
+</resources>
