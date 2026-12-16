@@ -15,7 +15,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import it.rullino.galleria.core.haptics.LocalHaptics
 import it.rullino.galleria.core.haptics.rememberHaptics
+import it.rullino.galleria.core.motion.LocalReducedMotion
+import it.rullino.galleria.core.motion.rememberReducedMotion
+import it.rullino.galleria.data.media.MediaAccessTracker
+import it.rullino.galleria.data.media.MediaRepository
 import it.rullino.galleria.data.settings.AppSettings
+import javax.inject.Inject
 import it.rullino.galleria.ui.AppRoot
 import it.rullino.galleria.ui.theme.RullinoTheme
 import it.rullino.galleria.ui.theme.isAppInDarkTheme
@@ -23,6 +28,15 @@ import it.rullino.galleria.ui.theme.isAppInDarkTheme
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
+
+    @Inject lateinit var mediaAccess: MediaAccessTracker
+    @Inject lateinit var mediaRepository: MediaRepository
+
+    override fun onResume() {
+        super.onResume()
+        // L'accesso può essere cambiato fuori dall'app (impostazioni, nuova selezione parziale).
+        if (mediaAccess.refresh().canRead) mediaRepository.invalidate()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -47,8 +61,11 @@ class MainActivity : ComponentActivity() {
             onDispose {}
         }
         RullinoTheme(themeMode = settings.themeMode, dynamicColors = settings.dynamicColors) {
-            CompositionLocalProvider(LocalHaptics provides rememberHaptics(settings.hapticsEnabled)) {
-                AppRoot()
+            CompositionLocalProvider(
+                LocalHaptics provides rememberHaptics(settings.hapticsEnabled),
+                LocalReducedMotion provides rememberReducedMotion(),
+            ) {
+                AppRoot(onboardingDone = settings.onboardingDone)
             }
         }
     }

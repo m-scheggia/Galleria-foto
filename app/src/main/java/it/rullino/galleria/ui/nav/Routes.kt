@@ -7,6 +7,11 @@ import kotlinx.serialization.Serializable
 
 // Rotte tipizzate di tutte le schermate previste dalle fasi (molte ancora segnaposto).
 
+// --- Primo avvio (fase 01) ---
+@Serializable data object WelcomeRoute
+@Serializable data object IndexingRoute
+@Serializable data object AccessDeniedRoute
+
 // --- Tab principali ---
 @Serializable data object PhotosRoute
 @Serializable data object AlbumsRoute

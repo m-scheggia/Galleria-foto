@@ -41,8 +41,11 @@ Tema predefinito «Rullino» (mandarino, lime, viola), scuro di base. Con «Colo
 - Pressione: i pulsanti **cambiano forma** (pillola → angoli più squadrati) con la molla *fast spatial*, più lo state layer di sistema. Nessun rimpicciolimento.
 
 ## Componenti ricorrenti
-- **Barra di navigazione flottante** in basso: pillola alta 68 dp, margini 16 dp, con 3 voci (Foto, Album, Ricordi); la voce attiva si allarga con etichetta e indicatore pieno che scorre (*fast spatial*), l'icona fa un piccolo guizzo. A destra, staccato, il **FAB ricerca** lime 68 dp, angoli 26 dp. Sopra, una sfumatura dal fondo. Si nasconde in selezione e nelle schermate interne.
-- **Titolo grande** a sinistra in alto e pulsanti a pillola 48 dp in alto a destra. Dopo ~56 dp di scorrimento compare una **pillola titolo** in alto (tocco = torna in cima).
+- **Regola generale:** dove M3 Expressive ha un componente o una regola di layout, si usa quello con le sue misure; il prototipo dà colori, forme e tipografia.
+- **Barra di navigazione**: `ShortNavigationBar` M3 Expressive con 3 voci (Foto, Album, Ricordi), icona ed etichetta; indicatore, colori, misure e animazioni sono quelli del componente. Le toolbar flottanti in M3 servono per le azioni, non per la navigazione. **FAB ricerca** lime (`FloatingActionButton` con colori tertiary) in basso a destra, 16 dp sopra la barra. Barra e FAB restano fermi scorrendo; si nascondono in selezione e nelle schermate interne.
+- **Barra superiore**: `LargeFlexibleTopAppBar` con `exitUntilCollapsedScrollBehavior` (titolo grande che si compatta scorrendo, stile tipografico del componente); azioni a destra come icon button standard senza contenitore.
+- **⋮ «Altre opzioni»** apre sempre un menu Expressive (`DropdownMenuPopup` + `DropdownMenuGroup`), mai un'azione diretta; un'azione singola usa la sua icona.
+- **Schermate interne**: `TopAppBar` con la freccia `arrow_back` nello slot `navigationIcon` (componente `InnerPage`).
 - **Snackbar** con «Annulla» per ogni azione distruttiva o di spostamento.
 - **Fogli dal basso** (`ModalBottomSheet`) per menu e scelte; **dialoghi** per conferme distruttive.
 - Componenti Expressive da usare dove il prototipo li imita: toolbar flottante (azioni del visualizzatore, toolbar selezione), gruppi di pulsanti connessi (strumenti editor, scelta tema), split button («Salva copia ▾», «Ripristina | Svuota»), indicatore di caricamento a forme, progresso ondulato (video, analisi, pulizia).
@@ -61,7 +64,8 @@ Schema: `MotionScheme.expressive()`. Valori (rigidità / smorzamento) — sono q
 
 - Le transizioni tra schermate seguono i pattern M3 (asse condiviso avanti/indietro, container transform cella → visualizzatore, fade through tra le tab).
 - Lo scorrimento tra foto usa il comportamento di aggancio di `HorizontalPager` (predefinito, senza rimbalzo).
-- Con «Rimuovi animazioni» attivo nel sistema: niente movimenti, solo dissolvenze brevi.
+- Con «Rimuovi animazioni» attivo nel sistema: niente movimenti, solo dissolvenze brevi. In pratica Compose porta a fine istantaneamente ogni animazione a tempo; noi togliamo movimenti e ritardi (`LocalReducedMotion`), e il gesto «indietro» resta una dissolvenza che segue il dito.
+- Gesto «indietro» predittivo: la pagina che esce si rimpicciolisce al 90% e si sposta di 30 dp seguendo il dito, quasi piena durante il trascinamento; alla conferma svanisce, come con la freccia «indietro». Quella sotto entra con l'asse condiviso. Durante il gesto l'avanzamento è lineare (lo detta il dito).
 
 ## Aptica
 Una funzione centrale `Haptics.perform(evento)`. Primitive di composizione solo se il dispositivo le supporta (`areAllPrimitivesSupported`), altrimenti la costante semplice più vicina. Rispetta l'interruttore «Vibrazioni».

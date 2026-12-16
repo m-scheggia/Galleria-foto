@@ -12,7 +12,42 @@
     <string name="action_back">Indietro</string>
     <string name="action_settings">Impostazioni</string>
     <string name="action_undo">Annulla</string>
-    <string name="action_scroll_to_top">Torna in cima</string>
+    <string name="action_more_options">Altre opzioni</string>
+
+    <!-- Benvenuto -->
+    <string name="welcome_offline_tag">Funziona senza Internet</string>
+    <string name="welcome_title_line1">Le tue foto.</string>
+    <string name="welcome_title_line2">Solo qui.</string>
+    <string name="welcome_body">Rullino organizza, cerca e modifica foto e video senza cloud e senza account. Anche il riconoscimento di volti e oggetti avviene sul telefono.</string>
+    <string name="welcome_no_cloud">Nessun cloud</string>
+    <string name="welcome_no_account">Nessun account</string>
+    <string name="welcome_on_device_ai">IA sul telefono</string>
+    <string name="welcome_start">Inizia</string>
+    <string name="welcome_next_step_note">Al passo successivo scegli tu a cosa dare accesso</string>
+
+    <!-- Accesso negato -->
+    <string name="access_denied_title">Non vedo ancora le tue foto</string>
+    <string name="access_denied_body">Hai negato l\'accesso a foto e video. Puoi darlo per tutto o solo per alcuni elementi: lo cambi quando vuoi.</string>
+    <string name="access_no_internet">Rullino non ha il permesso Internet: le tue foto non possono uscire dal telefono.</string>
+    <string name="access_allow_full">Consenti accesso completo</string>
+    <string name="access_choose_some">Scegli solo alcune foto</string>
+    <string name="access_partial_banner">Vedi solo le foto e i video che hai scelto.</string>
+    <string name="access_partial_change">Cambia</string>
+
+    <!-- Prima indicizzazione -->
+    <string name="indexing_title_line1">Sto mettendo in ordine</string>
+    <plurals name="indexing_title_line2">
+        <item quantity="one">%1$s ricordo</item>
+        <item quantity="other">%1$s ricordi</item>
+    </plurals>
+    <string name="indexing_body">Leggo date, luoghi e volti direttamente sul telefono. Puoi già sfogliare mentre lavoro.</string>
+    <string name="indexing_browse">Sfoglia intanto</string>
+
+    <!-- Foto -->
+    <string name="photos_today">Oggi</string>
+    <string name="photos_yesterday">Ieri</string>
+    <string name="photos_empty">Ancora nessuna foto o video sul telefono.</string>
+    <string name="media_video">Video</string>
 
     <!-- Schermate segnaposto -->
     <string name="screen_viewer">Foto</string>

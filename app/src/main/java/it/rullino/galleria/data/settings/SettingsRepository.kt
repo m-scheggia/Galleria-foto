@@ -17,6 +17,8 @@ data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.Dark,
     val dynamicColors: Boolean = false,
     val hapticsEnabled: Boolean = true,
+    /** Benvenuto e richiesta di accesso già mostrati: gli avvii successivi aprono Foto. */
+    val onboardingDone: Boolean = false,
 )
 
 @Singleton
@@ -30,7 +32,12 @@ class SettingsRepository @Inject constructor(
                 ?: AppSettings().themeMode,
             dynamicColors = prefs[Keys.DynamicColors] ?: AppSettings().dynamicColors,
             hapticsEnabled = prefs[Keys.Haptics] ?: AppSettings().hapticsEnabled,
+            onboardingDone = prefs[Keys.OnboardingDone] ?: false,
         )
+    }
+
+    suspend fun setOnboardingDone() {
+        dataStore.edit { it[Keys.OnboardingDone] = true }
     }
 
     suspend fun setThemeMode(mode: ThemeMode) {
@@ -49,5 +56,6 @@ class SettingsRepository @Inject constructor(
         val ThemeMode = stringPreferencesKey("theme_mode")
         val DynamicColors = booleanPreferencesKey("dynamic_colors")
         val Haptics = booleanPreferencesKey("haptics")
+        val OnboardingDone = booleanPreferencesKey("onboarding_done")
     }
 }

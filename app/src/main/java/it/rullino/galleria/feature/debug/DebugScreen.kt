@@ -34,7 +34,7 @@ import it.rullino.galleria.core.haptics.HapticEvent
 import it.rullino.galleria.core.haptics.LocalHaptics
 import it.rullino.galleria.data.settings.ThemeMode
 import it.rullino.galleria.ui.components.LocalSnackbarHostState
-import it.rullino.galleria.ui.components.TopPillButton
+import it.rullino.galleria.ui.components.InnerPage
 import it.rullino.galleria.ui.components.showUndo
 import it.rullino.galleria.ui.theme.PrivateFolderTheme
 import kotlinx.coroutines.launch
@@ -50,16 +50,12 @@ fun DebugScreen(onBack: () -> Unit, viewModel: DebugViewModel = hiltViewModel())
     val undo = stringResource(R.string.action_undo)
     val undone = stringResource(R.string.debug_snackbar_undone)
 
-    Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxSize()) {
+    InnerPage(title = stringResource(R.string.debug_title), onBack = onBack) { padding ->
         LazyColumn(
-            contentPadding = WindowInsets.safeDrawing.asPaddingValues(),
+            contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.padding(horizontal = 16.dp),
         ) {
-            item {
-                TopPillButton(R.drawable.ic_arrow_back, stringResource(R.string.action_back), onBack)
-            }
-            item { Text(stringResource(R.string.debug_title), style = MaterialTheme.typography.displaySmall) }
 
             item { Section(stringResource(R.string.debug_section_theme)) }
             item {

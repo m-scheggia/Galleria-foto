@@ -5,6 +5,18 @@
     <!-- Per le composizioni di primitive aptiche (Vibrator). -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Lettura di foto e video: Android 11–12 -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- Android 13+ -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <!-- Android 14+: accesso parziale («Seleziona foto e video») -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <!-- Posizione dentro i metadati EXIF delle foto (resta sul telefono) -->
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+
     <application
         android:name=".RullinoApp"
         android:allowBackup="false"

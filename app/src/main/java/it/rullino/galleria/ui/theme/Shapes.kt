@@ -19,9 +19,5 @@ object RullinoDimens {
     val GridSpacing = 3.dp
     val GroupOuterCorner = 20.dp
     val GroupInnerCorner = 4.dp
-    val NavBarHeight = 68.dp
-    val NavBarMargin = 16.dp
-    val SearchFabCorner = 26.dp
-    val TopPillButtonSize = 48.dp
-    val TitlePillThreshold = 56.dp
+    // Barre, pulsanti delle barre e menu: misure dei componenti M3 (nessuna costante qui).
 }
