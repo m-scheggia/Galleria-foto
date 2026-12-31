@@ -1,0 +1,17 @@
+# Fine riga uniformi: LF nel repository, conversione automatica in locale
+* text=auto
+
+# Gli script devono avere sempre la fine riga del loro sistema
+gradlew text eol=lf
+*.sh    text eol=lf
+*.bat   text eol=crlf
+
+# File binari: nessuna conversione e nessun diff testuale
+*.jar  binary
+*.png  binary
+*.jpg  binary
+*.webp binary
+*.ttf  binary
+*.otf  binary
+*.mp4  binary
+*.tflite binary

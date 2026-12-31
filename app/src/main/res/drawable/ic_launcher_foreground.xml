@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icona provvisoria: un fotogramma di rullino arancio con un punto lime. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Forma "cookie" espressiva -->
     <path
-        android:fillColor="@color/rullino_primary"
-        android:pathData="M38,34h32a6,6 0,0 1,6 6v28a6,6 0,0 1,-6 6h-32a6,6 0,0 1,-6 -6v-28a6,6 0,0 1,6 -6z" />
+        android:fillColor="#6750A4"
+        android:pathData="M54,26 C60,26 62,31 67,32 C72,33 77,30 80,35 C83,40 79,44 80,49 C81,54 86,57 84,62 C82,67 76,67 73,71 C70,75 71,81 65,83 C59,85 57,80 54,80 C51,80 49,85 43,83 C37,81 38,75 35,71 C32,67 26,67 24,62 C22,57 27,54 28,49 C29,44 25,40 28,35 C31,30 36,33 41,32 C46,31 48,26 54,26 Z" />
+    <!-- Sole -->
     <path
-        android:fillColor="@color/rullino_tertiary"
-        android:pathData="M54,46a8,8 0,1 1,0 16a8,8 0,1 1,0 -16z" />
+        android:fillColor="#FFD8E4"
+        android:pathData="M62,44 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <!-- Montagne -->
+    <path
+        android:fillColor="#EADDFF"
+        android:pathData="M36,68 L47,52 L54,61 L59,55 L72,68 Z" />
 </vector>

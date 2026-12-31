@@ -1,42 +1,95 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NIENTE permesso INTERNET: è una regola del progetto. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Per le composizioni di primitive aptiche (Vibrator). -->
-    <uses-permission android:name="android.permission.VIBRATE" />
-
-    <!-- Lettura di foto e video: Android 11–12 -->
+    <!-- Lettura della libreria multimediale del telefono -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <!-- Android 13+ -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-    <!-- Android 14+: accesso parziale («Seleziona foto e video») -->
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
-    <!-- Posizione dentro i metadati EXIF delle foto (resta sul telefono) -->
+    <!-- Coordinate GPS non oscurate nei dettagli della foto -->
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <!-- App di gestione dei contenuti multimediali: cestino/preferiti senza conferma di sistema -->
+    <uses-permission android:name="android.permission.MANAGE_MEDIA" />
+    <!-- Facoltativo: serve solo a leggere il cestino privato di Samsung Gallery -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- 100% locale: nessun accesso alla rete, anche se una libreria lo chiedesse -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
 
     <application
-        android:name=".RullinoApp"
+        android:name=".GalleryApp"
         android:allowBackup="false"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="false"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="Galleria"
+        android:largeHeap="true"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Rullino">
-
+        android:theme="@style/Theme.Galleria">
         <activity
             android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density|uiMode"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
         </activity>
+
+        <!-- "Salva in Galleria": riceve i file condivisi, anche dall'altra area del telefono.
+             Si apre sempre sopra l'app che condivide: come attività a parte può finirle dietro, invisibile. -->
+        <activity
+            android:name=".ImportActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density|uiMode"
+            android:documentLaunchMode="never"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="Salva in Galleria"
+            android:theme="@style/Theme.Galleria.Finestra">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Offre gli originali alla copia di Galleria nell'area privata, solo per i file scelti -->
+        <provider
+            android:name=".data.HideProvider"
+            android:authorities="${applicationId}.nascondi"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- Passa i ritagli copiati o condivisi alle altre app, un file alla volta -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.file"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_condivisi" />
+        </provider>
     </application>
+
 </manifest>

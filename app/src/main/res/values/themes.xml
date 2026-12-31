@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema della finestra: sfondo scuro «Rullino» fino al primo frame di Compose. -->
-    <style name="Theme.Rullino" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/rullino_background</item>
+    <style name="Theme.Galleria" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenBackground">@color/window_bg</item>
+    </style>
+
+    <!-- Solo una finestra di dialogo sopra l'app che sta condividendo -->
+    <style name="Theme.Galleria.Finestra">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
     </style>
 </resources>

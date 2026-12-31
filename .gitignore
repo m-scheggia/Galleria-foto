@@ -1,10 +1,43 @@
+# Gradle e Kotlin
 .gradle/
 .kotlin/
 build/
-/local.properties
-/.idea/
+
+# Percorsi propri di questo computer
+local.properties
+
+# Android Studio
+.idea/
 *.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Pacchetti compilati: si distribuiscono con le Release di GitHub
+apk/
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+output-metadata.json
+
+# Chiavi di firma e segreti
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+
+# Log e file di diagnostica
+*.log
+*.hprof
+
+# Impostazioni personali di Claude Code
+.claude/settings.local.json
+.claude/worktrees/
+
+# File di sistema
 .DS_Store
-/captures
-.externalNativeBuild
-.cxx
+Thumbs.db
+desktop.ini
